@@ -5,6 +5,10 @@
  * original editing engine remain untouched. The next mobile pass can opt
  * individual panels into the .hf-mobile-* layout hooks as the shell evolves.
  */
+.hf-mobile-dock-nav {
+  display: none;
+}
+
 @media (max-width: 760px) {
   :root {
     --hf-mobile-safe-top: env(safe-area-inset-top, 0px);
