@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useDockLayoutStore } from "./dockLayoutStore";
 import type { PanelId, PanelZone } from "./panelRegistry";
 
@@ -26,11 +26,16 @@ export function MobileDockNav() {
     [activatePanel, setZoneVisible],
   );
 
+  const wasMobile = useRef(false);
+
   useEffect(() => {
     const media = window.matchMedia("(max-width: 760px)");
     const apply = () => {
-      if (media.matches) showPanel("preview", "center");
-      else {
+      if (media.matches) {
+        wasMobile.current = true;
+        showPanel("preview", "center");
+      } else if (wasMobile.current) {
+        wasMobile.current = false;
         for (const zone of ZONES) setZoneVisible(zone, true);
       }
     };
