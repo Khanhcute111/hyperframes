@@ -1,0 +1,108 @@
+/*
+ * DK Hyper Studio — mobile interaction foundation.
+ *
+ * This stylesheet is intentionally additive: desktop dock geometry and the
+ * original editing engine remain untouched. The next mobile pass can opt
+ * individual panels into the .hf-mobile-* layout hooks as the shell evolves.
+ */
+@media (max-width: 760px) {
+  :root {
+    --hf-mobile-safe-top: env(safe-area-inset-top, 0px);
+    --hf-mobile-safe-right: env(safe-area-inset-right, 0px);
+    --hf-mobile-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --hf-mobile-safe-left: env(safe-area-inset-left, 0px);
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: clip;
+    overscroll-behavior: none;
+  }
+
+  body {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    height: 100vh;
+    height: 100dvh;
+    padding:
+      var(--hf-mobile-safe-top)
+      var(--hf-mobile-safe-right)
+      var(--hf-mobile-safe-bottom)
+      var(--hf-mobile-safe-left);
+    box-sizing: border-box;
+  }
+
+  /* Keep dock panels shrinkable instead of forcing a desktop minimum width. */
+  #root [class*="dockview"],
+  #root [class*="dv-"],
+  #root .flex,
+  #root .min-w-0 {
+    min-width: 0;
+  }
+
+  /* Touch-friendly controls without globally enlarging compact timeline tools. */
+  #root button,
+  #root [role="button"],
+  #root a,
+  #root input,
+  #root select,
+  #root textarea {
+    touch-action: manipulation;
+  }
+
+  #root button:focus-visible,
+  #root [role="button"]:focus-visible,
+  #root a:focus-visible,
+  #root input:focus-visible,
+  #root select:focus-visible,
+  #root textarea:focus-visible {
+    outline-offset: 2px;
+  }
+
+  /* Native horizontal scrolling is more reliable than page-level gestures. */
+  #root .timeline-clip,
+  #root [data-testid*="timeline"],
+  #root [data-testid*="filmstrip"] {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  #root [data-testid*="timeline"],
+  #root [data-testid*="filmstrip"] {
+    overscroll-behavior-x: contain;
+  }
+
+  /* Prevent iOS form controls from zooming the whole editor on focus. */
+  #root input,
+  #root select,
+  #root textarea {
+    font-size: max(16px, 1em);
+  }
+
+  /* Dialogs and menus must remain inside the visible phone viewport. */
+  #root [role="dialog"],
+  #root [role="menu"],
+  #root [data-side] {
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px - var(--hf-mobile-safe-top) - var(--hf-mobile-safe-bottom));
+  }
+
+  /* Respect reduced-motion preferences on lower-power mobile devices. */
+  @media (prefers-reduced-motion: reduce) {
+    #root *,
+    #root *::before,
+    #root *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
