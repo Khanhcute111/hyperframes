@@ -2,6 +2,7 @@
 @import "./palette-reset.css";
 @import "./theme.css";
 @import "./components.css";
+@import "./mobile.css";
 
 /* Explicit sources: Studio's own TypeScript and its shell HTML. Automatic
  * detection would walk up to the repo root and scan `data/projects`, gitignored user content. */
@@ -36,22 +37,13 @@ body {
   /*
    * 100vh on iOS Safari measures the LARGEST viewport (toolbars hidden) and
    * stays fixed at that value, so when the toolbar is visible the bottom of
-   * the layout sits *under* it and anything at flex-end — the player
-   * controls row, notably — becomes untappable. `100dvh` follows the
-   * dynamic viewport, shrinking when the toolbar is shown so the bottom of
-   * #root lines up with the bottom of the visible area. Fallback to 100vh
-   * keeps older browsers (pre-Safari 15.4 / Firefox 101 / Chrome 108) on
-   * the existing behaviour.
+   * the layout sits under it. `100dvh` follows the dynamic viewport.
    */
   height: 100vh;
   height: 100dvh;
   /*
-   * Nothing may overflow #root. Dockview parks hidden panel overlays below
-   * the dock, which made the document ~2x the viewport tall; body's
-   * overflow:hidden only blocks user scrolling, so scrollIntoView, focus()
-   * and find-in-page still scrolled the viewport and cut off the header
-   * (repro: select a clip, open the Grade group). `clip`, not `hidden`,
-   * which is itself programmatically scrollable.
+   * Dockview parks hidden panel overlays below the dock. `clip`, not
+   * `hidden`, prevents focus()/scrollIntoView from moving the viewport.
    */
   overflow: clip;
 }
