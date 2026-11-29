@@ -1,0 +1,11 @@
+{
+  "name": "DK Life Hub",
+  "short_name": "DK Hub",
+  "description": "Personal creative workspace by Duy Khánh",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080a11",
+  "theme_color": "#090b12",
+  "icons": []
+}
