@@ -100,8 +100,9 @@
 
   /* Phone editor navigation: a compact safe-area-aware tab bar below the dock. */
   .hf-mobile-dock-nav {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     flex: 0 0 auto;
     min-height: 58px;
     padding: 5px 4px calc(5px + var(--hf-mobile-safe-bottom));
@@ -109,6 +110,44 @@
     border-top: 1px solid var(--panel-card-border);
     background: var(--panel-shell-bg);
     z-index: 20;
+  }
+
+  .hf-mobile-dock-more {
+    position: absolute;
+    right: 8px;
+    bottom: calc(100% + 8px);
+    left: 8px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 10px;
+    border: 1px solid var(--panel-card-border);
+    border-radius: 14px;
+    background: var(--panel-shell-bg);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 38%);
+    z-index: 30;
+  }
+
+  .hf-mobile-dock-more-item {
+    display: flex;
+    min-width: 0;
+    min-height: 46px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border: 1px solid var(--panel-card-border);
+    border-radius: 9px;
+    background: var(--panel-card-bg);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    touch-action: manipulation;
+  }
+
+  .hf-mobile-dock-more-item:active {
+    background: color-mix(in srgb, var(--color-accent) 14%, var(--panel-card-bg));
   }
 
   .hf-mobile-dock-nav-item {
