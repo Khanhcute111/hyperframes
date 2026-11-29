@@ -284,12 +284,13 @@ function WindowMenu() {
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        aria-label="Mở menu cửa sổ"\n        aria-haspopup="menu"
+        aria-label="Mở menu cửa sổ"
+        aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="h-7 px-2.5 rounded-md text-[11px] font-medium text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800 transition-colors"
       >
-        Window
+        Cửa sổ
       </button>
       {open && (
         <div role="menu" className={`${menuClasses.panel} absolute right-0 top-8 z-50 w-44`}>
@@ -316,7 +317,7 @@ function WindowMenu() {
             }}
             className={`${menuClasses.row} ${menuClasses.rowEnabled}`}
           >
-            Reset layout
+            Đặt lại bố cục
           </button>
         </div>
       )}
