@@ -284,7 +284,7 @@ function WindowMenu() {
     <div ref={rootRef} className="relative">
       <button
         type="button"
-        aria-haspopup="menu"
+        aria-label="Mở menu cửa sổ"\n        aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="h-7 px-2.5 rounded-md text-[11px] font-medium text-neutral-400 hover:text-neutral-200 hover:bg-neutral-800 transition-colors"
