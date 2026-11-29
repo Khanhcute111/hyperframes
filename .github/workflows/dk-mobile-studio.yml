@@ -1,0 +1,56 @@
+name: DK Hyper Studio mobile checks
+
+on:
+  push:
+    branches: [dk-mobile-studio]
+    paths:
+      - "packages/studio/**"
+      - "packages/core/**"
+      - "packages/player/**"
+      - "packages/studio-server/**"
+      - "packages/engine/**"
+      - "packages/parsers/**"
+      - "packages/sdk/**"
+      - "packages/shader-transitions/**"
+      - "bun.lock"
+      - "package.json"
+      - ".github/workflows/dk-mobile-studio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dk-mobile-studio-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  studio:
+    name: Studio typecheck, tests and production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout fork branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install workspace dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type-check Studio
+        run: bun run --cwd packages/studio typecheck
+
+      - name: Test mobile dock and layout behavior
+        run: bun run --cwd packages/studio test -- src/components/dock/Dock.test.tsx src/components/dock/dockLayoutStore.test.ts
+
+      - name: Build Studio for production
+        run: bun run --cwd packages/studio build
