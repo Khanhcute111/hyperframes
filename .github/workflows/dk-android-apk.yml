@@ -1,0 +1,96 @@
+name: DK Hyper Studio Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [dk-mobile-studio]
+    paths:
+      - "packages/studio/**"
+      - "packages/core/**"
+      - "packages/player/**"
+      - "packages/studio-server/**"
+      - "packages/engine/**"
+      - "packages/parsers/**"
+      - "packages/sdk/**"
+      - "packages/shader-transitions/**"
+      - "mobile-shell/**"
+      - ".github/workflows/dk-android-apk.yml"
+      - "bun.lock"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dk-android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build DK Hyper Studio Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout mobile branch
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install workspace dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate shared HyperFrames runtime
+        run: bun run build:hyperframes-runtime
+
+      - name: Build Studio workspace dependencies
+        run: bun run --filter '@hyperframes/{parsers,lint,studio-server,share}' build
+
+      - name: Build HyperFrames core
+        run: bun run --filter @hyperframes/core build
+
+      - name: Build Studio web assets
+        run: bun run --cwd packages/studio build
+
+      - name: Prepare Android WebView assets
+        run: |
+          mkdir -p mobile-shell/www
+          cp -a packages/studio/dist/. mobile-shell/www/
+
+      - name: Install Capacitor wrapper dependencies
+        working-directory: mobile-shell
+        run: npm install --no-audit --no-fund
+
+      - name: Generate Android project
+        working-directory: mobile-shell
+        run: npx cap add android
+
+      - name: Sync Studio assets into Android
+        working-directory: mobile-shell
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: mobile-shell/android
+        run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dk-hyper-studio-android-debug
+          path: mobile-shell/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 30
