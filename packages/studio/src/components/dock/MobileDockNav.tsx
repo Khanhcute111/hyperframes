@@ -11,6 +11,7 @@ const ITEMS: { id: PanelId; zone: PanelZone; label: string; glyph: string }[] = 
 ];
 
 const ZONES: PanelZone[] = ["center", "left", "right"];
+const CENTER_PANELS: PanelId[] = ["preview", "timeline"];
 
 export function MobileDockNav() {
   const activePanel = useDockLayoutStore((state) => state.activePanel);
@@ -20,7 +21,19 @@ export function MobileDockNav() {
 
   const showPanel = useCallback(
     (id: PanelId, zone: PanelZone) => {
-      for (const candidate of ZONES) setZoneVisible(candidate, candidate === zone);
+      const dock = useDockLayoutStore.getState().controller;
+      for (const candidate of ZONES) {
+        if (candidate !== zone) {
+          setZoneVisible(candidate, false);
+        } else if (candidate === "center") {
+          // Preview and Timeline are separate centre groups, unlike the side tabs.
+          for (const centerPanel of CENTER_PANELS) {
+            dock?.setGroupVisible(centerPanel, centerPanel === id);
+          }
+        } else {
+          setZoneVisible(candidate, true);
+        }
+      }
       activatePanel(id);
     },
     [activatePanel, setZoneVisible],
