@@ -14,6 +14,7 @@ import {
 import { prefetchPreviewForHash } from "./utils/previewPrefetch";
 import { bindThumbnailPageLifecycle } from "./player/lib/thumbnailPageLifecycle";
 import { dropServiceWorkers } from "@hyperframes/core/studio-preview-mark";
+import { registerStudioServiceWorker } from "./utils/registerStudioServiceWorker";
 import "./styles/studio.css";
 
 const unbindThumbnailPageLifecycle = bindThumbnailPageLifecycle(window, document);
@@ -111,7 +112,8 @@ window.addEventListener("unhandledrejection", (event) => {
   trackStudioEvent("unhandled_promise_rejection", props);
 });
 
-void dropServiceWorkers().then(() =>
+void dropServiceWorkers().then(() => {
+  void registerStudioServiceWorker();
   createRoot(document.getElementById("root")!).render(
     <StrictMode>
       {/* One icon size and weight for the whole app, taken from the theme file.
@@ -124,5 +126,5 @@ void dropServiceWorkers().then(() =>
         </StudioErrorBoundary>
       </IconContext.Provider>
     </StrictMode>,
-  ),
-);
+  );
+});
