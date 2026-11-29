@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "DK Hyper Studio",
+  "short_name": "DK Hyper",
+  "description": "Trình biên tập video HyperFrames tối ưu cho điện thoại Android.",
+  "lang": "vi-VN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
