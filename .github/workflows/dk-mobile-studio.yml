@@ -50,7 +50,7 @@ jobs:
         run: bun run --cwd packages/studio typecheck
 
       - name: Test mobile dock and layout behavior
-        run: bun run --cwd packages/studio test -- src/components/dock/Dock.test.tsx src/components/dock/dockLayoutStore.test.ts
+        run: bun run --cwd packages/studio test -- src/components/dock/Dock.test.tsx src/components/dock/dockLayoutStore.test.ts src/components/dock/MobileDockNav.test.tsx
 
       - name: Build Studio for production
         run: bun run --cwd packages/studio build
