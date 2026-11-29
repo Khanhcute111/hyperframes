@@ -38,7 +38,7 @@
     padding:
       var(--hf-mobile-safe-top)
       var(--hf-mobile-safe-right)
-      var(--hf-mobile-safe-bottom)
+      0
       var(--hf-mobile-safe-left);
     box-sizing: border-box;
   }
