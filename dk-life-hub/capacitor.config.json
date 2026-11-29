@@ -1,0 +1,11 @@
+{
+  "appId": "com.duykhanh.dklifehub",
+  "appName": "DK Life Hub",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
