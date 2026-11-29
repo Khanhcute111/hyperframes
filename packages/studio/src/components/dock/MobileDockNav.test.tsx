@@ -73,4 +73,22 @@ describe("MobileDockNav", () => {
     expect(controller.setGroupVisible).toHaveBeenCalledWith("timeline", true);
     expect(controller.activate).toHaveBeenCalledWith("timeline");
   });
+
+  it("exposes advanced panels in the More menu", () => {
+    const more = host.querySelector<HTMLButtonElement>('button[aria-label="Thêm công cụ"]');
+    expect(more).not.toBeNull();
+    act(() => more?.click());
+
+    const menu = host.querySelector('[role="menu"][aria-label="Các công cụ khác"]');
+    expect(menu?.textContent).toContain("Mã nguồn");
+    expect(menu?.textContent).toContain("Danh mục");
+    expect(menu?.textContent).toContain("Trình chiếu");
+
+    const code = [...(menu?.querySelectorAll("button") ?? [])].find((button) =>
+      button.textContent?.includes("Mã nguồn"),
+    );
+    act(() => code?.click());
+    expect(controller.activate).toHaveBeenCalledWith("code");
+    expect(host.querySelector('[role="menu"][aria-label="Các công cụ khác"]')).toBeNull();
+  });
 });
