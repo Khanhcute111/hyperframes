@@ -192,7 +192,10 @@ function Root({
 
       let timer: ReturnType<typeof setTimeout> | undefined;
       const persist = () => {
-        // Mobile panel switching is a temporary presentation; never overwrite the\n        // user’s saved desktop dock layout with a phone-sized arrangement.\n        if (window.matchMedia("(max-width: 760px)").matches) return;\n        clearTimeout(timer);
+        // Mobile panel switching is a temporary presentation; never overwrite the
+        // user's saved desktop dock layout with a phone-sized arrangement.
+        if (window.matchMedia("(max-width: 760px)").matches) return;
+        clearTimeout(timer);
         timer = setTimeout(() => {
           writeStudioUiPreferences({ dockLayout: api.toJSON() }, undefined, projectId, storageKey);
         }, PERSIST_DEBOUNCE_MS);
