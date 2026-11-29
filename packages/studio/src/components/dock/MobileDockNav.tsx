@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useDockLayoutStore } from "./dockLayoutStore";
 import type { PanelId, PanelZone } from "./panelRegistry";
 
@@ -10,12 +10,12 @@ const ITEMS: { id: PanelId; zone: PanelZone; label: string; glyph: string }[] = 
   { id: "renders", zone: "right", label: "Xuất video", glyph: "⇧" },
 ];
 
-const ZONES: PanelZone[] = ["center", "left", "right"];
+const MORE_ITEMS: { id: PanelId; zone: PanelZone; label: string; glyph: string }[] = [\n  { id: "compositions", zone: "left", label: "Cảnh", glyph: "▦" },\n  { id: "code", zone: "left", label: "Mã nguồn", glyph: "</>" },\n  { id: "catalog", zone: "left", label: "Danh mục", glyph: "▤" },\n  { id: "layers", zone: "right", label: "Lớp", glyph: "▱" },\n  { id: "variables", zone: "right", label: "Biến", glyph: "ƒx" },\n  { id: "slideshow", zone: "right", label: "Trình chiếu", glyph: "▣" },\n  { id: "motionBlur", zone: "right", label: "Làm mờ", glyph: "≋" },\n];\n\nconst ZONES: PanelZone[] = ["center", "left", "right"];
 const CENTER_PANELS: PanelId[] = ["preview", "timeline"];
 
 export function MobileDockNav() {
   const activePanel = useDockLayoutStore((state) => state.activePanel);
-  const controller = useDockLayoutStore((state) => state.controller);
+  const controller = useDockLayoutStore((state) => state.controller);\n  const [moreOpen, setMoreOpen] = useState(false);
   const setZoneVisible = useDockLayoutStore((state) => state.setZoneVisible);
   const activatePanel = useDockLayoutStore((state) => state.activatePanel);
 
@@ -58,7 +58,7 @@ export function MobileDockNav() {
   }, [controller, setZoneVisible, showPanel]);
 
   return (
-    <nav className="hf-mobile-dock-nav" aria-label="Điều hướng trình biên tập">
+    <nav className="hf-mobile-dock-nav" aria-label="Điều hướng trình biên tập">\n      {moreOpen && (\n        <div className="hf-mobile-dock-more" role="menu" aria-label="Các công cụ khác">\n          {MORE_ITEMS.map((item) => (\n            <button\n              key={item.id}\n              type="button"\n              role="menuitem"\n              className="hf-mobile-dock-more-item"\n              onClick={() => {\n                showPanel(item.id, item.zone);\n                setMoreOpen(false);\n              }}\n            >\n              <span aria-hidden="true">{item.glyph}</span>\n              <span>{item.label}</span>\n            </button>\n          ))}\n        </div>\n      )}
       {ITEMS.map((item) => {
         const selected = activePanel === item.id;
         return (
