@@ -98,6 +98,77 @@
     max-height: calc(100dvh - 24px - var(--hf-mobile-safe-top) - var(--hf-mobile-safe-bottom));
   }
 
+  /* Compact editor header for narrow phone screens. */
+  [data-studio-header="true"] {
+    height: 46px;
+    min-height: 46px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  [data-studio-header="true"] > div:first-child {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 6px;
+  }
+
+  [data-studio-header="true"] > div:first-child > span:last-child {
+    min-width: 0;
+    max-width: 28vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-studio-header="true"] > div:last-child {
+    min-width: 0;
+    max-width: 62vw;
+    flex: 0 1 auto;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  [data-studio-header="true"] > div:last-child::-webkit-scrollbar {
+    display: none;
+  }
+
+  [data-studio-header="true"] [data-mobile-hide="true"] {
+    display: none !important;
+  }
+
+  [data-studio-header="true"] button,
+  [data-studio-header="true"] a {
+    min-height: 36px;
+    flex-shrink: 0;
+  }
+
+  [data-studio-header="true"] a[aria-label="Chụp khung hình hiện tại"] > span {
+    display: none;
+  }
+
+  [data-studio-header="true"] button[aria-label="Inspector"] {
+    padding-inline: 8px;
+    font-size: 0;
+  }
+
+  [data-studio-header="true"] button[aria-label="Mở menu cửa sổ"] {
+    min-width: 36px;
+    padding-inline: 6px;
+    font-size: 0;
+  }
+
+  [data-studio-header="true"] button[aria-label="Mở menu cửa sổ"]::before {
+    content: "⋯";
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  [data-studio-header="true"] button[data-testid="header-export"] {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
   /* Phone editor navigation: a compact safe-area-aware tab bar below the dock. */
   .hf-mobile-dock-nav {
     position: relative;
