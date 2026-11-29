@@ -266,10 +266,10 @@ describe("a host's dock", () => {
     expect(useDockLayoutStore.getState().openPanels).toEqual(new Set(panels));
     expect(useDockLayoutStore.getState().visiblePanels).toEqual(new Set(panels));
     expect(dockApi?.getPanel("assets")?.group.id).not.toBe(dockApi?.getPanel("renders")?.group.id);
-    const menu = [...host.querySelectorAll("button")].find((b) => b.textContent === "Window");
+    const menu = [...host.querySelectorAll("button")].find((b) => b.textContent === "Cửa sổ");
     act(() => menu?.click());
     const items = [...host.querySelectorAll('[role="menuitemcheckbox"]')].map((i) => i.textContent);
-    expect(items).toEqual(["✓Preview", "✓Timeline", "✓Assets", "✓Renders"]);
+    expect(items).toEqual(["✓Xem trước", "✓Dòng thời gian", "✓Thư viện", "✓Kết xuất"]);
   });
 
   it("keeps its layout alone under its own key, never in Studio's preferences", () => {
