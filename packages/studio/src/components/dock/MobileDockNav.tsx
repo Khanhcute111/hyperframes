@@ -105,6 +105,21 @@ export function MobileDockNav() {
           </button>
         );
       })}
+      <button
+        type="button"
+        aria-label="Thêm công cụ"
+        aria-haspopup="menu"
+        aria-expanded={moreOpen}
+        className={
+          moreOpen || MORE_ITEMS.some((item) => item.id === activePanel)
+            ? "hf-mobile-dock-nav-item is-active"
+            : "hf-mobile-dock-nav-item"
+        }
+        onClick={() => setMoreOpen((open) => !open)}
+      >
+        <span className="hf-mobile-dock-nav-glyph" aria-hidden="true">⋯</span>
+        <span>Thêm</span>
+      </button>
     </nav>
   );
 }
