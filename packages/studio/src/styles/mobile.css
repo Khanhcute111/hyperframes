@@ -94,6 +94,63 @@
     max-height: calc(100dvh - 24px - var(--hf-mobile-safe-top) - var(--hf-mobile-safe-bottom));
   }
 
+  /* Phone editor navigation: a compact safe-area-aware tab bar below the dock. */
+  .hf-mobile-dock-nav {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    flex: 0 0 auto;
+    min-height: 58px;
+    padding: 5px 4px calc(5px + var(--hf-mobile-safe-bottom));
+    gap: 2px;
+    border-top: 1px solid var(--panel-card-border);
+    background: var(--panel-shell-bg);
+    z-index: 20;
+  }
+
+  .hf-mobile-dock-nav-item {
+    display: flex;
+    min-width: 0;
+    min-height: 48px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.15;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+
+  .hf-mobile-dock-nav-item.is-active {
+    color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  }
+
+  .hf-mobile-dock-nav-glyph {
+    font-size: 19px;
+    line-height: 1;
+  }
+
+  /* Dockview's desktop tabs and resize handles waste precious phone space. */
+  .hf-dock .dv-tabs-and-actions-container,
+  .hf-dock .dv-sash {
+    display: none !important;
+  }
+
+  .hf-dock .dv-view:has(> .dv-groupview) {
+    padding: 2px;
+  }
+
+  .hf-dock .dv-groupview {
+    border-radius: 8px;
+  }
+
   /* Respect reduced-motion preferences on lower-power mobile devices. */
   @media (prefers-reduced-motion: reduce) {
     #root *,
