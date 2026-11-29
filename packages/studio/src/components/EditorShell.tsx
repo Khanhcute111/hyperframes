@@ -22,6 +22,7 @@ import { StudioAgentTools } from "../webmcp/StudioAgentTools";
 import type { TimelineDropPlacement } from "../player/components/timelineCallbacks";
 import type { TimelineProps } from "../player/components/TimelineTypes";
 import { Dock } from "./dock/Dock";
+import { MobileDockNav } from "./dock/MobileDockNav";
 
 type RenderClipContent = (
   element: TimelineElement,
@@ -347,6 +348,7 @@ function EditorShellBody({
           />
         </Dock.Panel>
         {panels}
+        <MobileDockNav />
       </Dock.Root>
     </div>
   );
