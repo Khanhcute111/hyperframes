@@ -56,7 +56,7 @@ export const StudioHeader = memo(function StudioHeader({
   const ffmpegMissing = renderQueue.ffmpegMissing;
 
   return (
-    <div className="flex items-center justify-between h-10 px-3 bg-surface border-b border-border-strong shrink-0">
+    <div data-studio-header="true" className="flex items-center justify-between h-10 px-3 bg-surface border-b border-border-strong shrink-0">
       {/* Left: logo + project name */}
       <div className="flex items-center gap-3">
         <HyperframesLogo />
@@ -68,7 +68,7 @@ export const StudioHeader = memo(function StudioHeader({
       {/* Right: toolbar buttons */}
       <div className="flex items-center gap-3">
         <div className="flex h-ctl items-center divide-x divide-border-strong overflow-hidden rounded-md border border-border-strong bg-bg-2">
-          <Tooltip label={capturing ? "Capturing frame…" : "Capture current frame"} side="bottom">
+          <Tooltip label={capturing ? "Đang chụp khung hình…" : "Chụp khung hình hiện tại"} side="bottom">
             {/* A real download link, so it wears Button's recipe rather than being
               one: `download` on an <a> is what saves the frame, and no <button>
               can do that. `enabled:` never matches a link, so the ghost
@@ -96,7 +96,7 @@ export const StudioHeader = memo(function StudioHeader({
                   ? "text-text-4 cursor-default"
                   : "hover:bg-hover hover:text-text-0 active:scale-[0.98]",
               )}
-              aria-label={capturing ? "Capturing frame" : "Capture current frame"}
+              aria-label={capturing ? "Đang chụp khung hình" : "Chụp khung hình hiện tại"}
             >
               {capturing ? (
                 <svg
@@ -122,10 +122,10 @@ export const StudioHeader = memo(function StudioHeader({
               ) : (
                 <Camera size={14} />
               )}
-              <span className="max-[1000px]:hidden">{capturing ? "Capturing…" : "Capture"}</span>
+              <span className="max-[1000px]:hidden">{capturing ? "Đang chụp…" : "Chụp"}</span>
             </a>
           </Tooltip>
-          <Tooltip label="Inspector" side="bottom">
+          <Tooltip label="Chi tiết" side="bottom">
             <Button
               variant="ghost"
               aria-label="Inspector"
@@ -155,15 +155,15 @@ export const StudioHeader = memo(function StudioHeader({
         </div>
         {showThemeToggle && <ThemeToggle />}
         <Dock.WindowMenu />
-        <OpenInDesktopButton />
+        <span data-mobile-hide="true"><OpenInDesktopButton /></span>
         <QuickShare beforeShare={beforeShare} />
         <Tooltip
           label={
             ffmpegMissing
-              ? "FFmpeg is not installed. Opens the Renders panel with the install command."
+              ? "Chưa cài FFmpeg. Mở bảng Kết xuất để xem lệnh cài đặt."
               : isRendering
-                ? "A render is already in progress"
-                : "Render and export this composition"
+                ? "Đang có tác vụ kết xuất"
+                : "Kết xuất và xuất video cảnh này"
           }
           side="bottom"
         >
@@ -184,7 +184,7 @@ export const StudioHeader = memo(function StudioHeader({
               onExport?.();
             }}
           >
-            {isRendering ? "Rendering…" : "Export"}
+            {isRendering ? "Đang kết xuất…" : "Xuất video"}
           </Button>
         </Tooltip>
       </div>
