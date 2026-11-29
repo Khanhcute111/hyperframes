@@ -194,7 +194,11 @@ function Root({
       const persist = () => {
         // Mobile panel switching is a temporary presentation; never overwrite the
         // user's saved desktop dock layout with a phone-sized arrangement.
-        if (window.matchMedia("(max-width: 760px)").matches) return;
+        if (window.matchMedia("(max-width: 760px)").matches) {
+          clearTimeout(timer);
+          timer = undefined;
+          return;
+        }
         clearTimeout(timer);
         timer = setTimeout(() => {
           writeStudioUiPreferences({ dockLayout: api.toJSON() }, undefined, projectId, storageKey);
